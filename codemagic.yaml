@@ -1,0 +1,18 @@
+workflows:
+  android-workflow:
+    name: Build SlipVault Android APK & Play Store Bundle
+    max_build_duration: 30
+    environment:
+      flutter: stable
+    scripts:
+      - name: Initialize missing platform folders if needed
+        script: flutter create . --org com.slipvault.app --project-name slip_vault
+      - name: Get Flutter dependencies
+        script: flutter pub get
+      - name: Build Android APK (For Direct Phone Install)
+        script: flutter build apk --release
+      - name: Build Android App Bundle (For Google Play Store)
+        script: flutter build appbundle --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/bundle/release/app-release.aab
